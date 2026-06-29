@@ -1,0 +1,149 @@
+/* Print/legal styling for the EU Declaration of Conformity. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Georgia", "Times New Roman", serif;
+  color: #1a1a1a;
+  font-size: 11pt;
+  line-height: 1.5;
+}
+
+.doc {
+  width: 100%;
+}
+
+/* Header ------------------------------------------------------------------ */
+.doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #0b3d63;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand .logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background: #0b3d63;
+  color: #fff;
+  font-family: "Arial", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand .company {
+  font-family: "Arial", sans-serif;
+}
+.brand .company .name { font-size: 13pt; font-weight: 700; color: #0b3d63; }
+.brand .company .sub { font-size: 8pt; color: #666; letter-spacing: .5px; text-transform: uppercase; }
+
+.meta { text-align: right; font-family: "Arial", sans-serif; font-size: 8.5pt; color: #444; }
+.meta .ref { font-weight: 700; color: #0b3d63; font-size: 10pt; }
+
+.doc-title {
+  text-align: center;
+  font-family: "Arial", sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: 16pt;
+  color: #0b3d63;
+  margin: 6px 0 2px;
+}
+.doc-subtitle {
+  text-align: center;
+  font-family: "Arial", sans-serif;
+  font-size: 8.5pt;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+/* Numbered clauses -------------------------------------------------------- */
+.clause { margin: 0 0 14px; }
+.clause-no {
+  font-family: "Arial", sans-serif;
+  font-weight: 700;
+  font-size: 9.5pt;
+  color: #0b3d63;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 3px;
+}
+.clause p { margin: 2px 0; }
+.muted { color: #555; }
+.strong { font-weight: 700; }
+
+.conditional {
+  border-left: 3px solid #c9a227;
+  background: #fbf7e9;
+  padding: 8px 12px;
+  margin: 0 0 14px;
+}
+.conditional .clause-no { color: #8a6d1a; }
+
+/* Product table ----------------------------------------------------------- */
+table.products {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  font-family: "Arial", sans-serif;
+  font-size: 9pt;
+}
+table.products th {
+  background: #0b3d63;
+  color: #fff;
+  text-align: left;
+  padding: 6px 8px;
+  font-weight: 600;
+}
+table.products td {
+  border: 1px solid #d4d9de;
+  padding: 5px 8px;
+}
+table.products tr:nth-child(even) td { background: #f4f7fa; }
+
+.directives-list { margin: 4px 0 0; padding-left: 20px; }
+.directives-list li { margin: 2px 0; }
+
+/* Signature block --------------------------------------------------------- */
+.signature {
+  margin-top: 26px;
+  border-top: 1px solid #d4d9de;
+  padding-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.signature .fields { font-family: "Arial", sans-serif; font-size: 9.5pt; }
+.signature .fields div { margin: 3px 0; }
+.signature .fields .label { color: #777; font-size: 8pt; text-transform: uppercase; letter-spacing: .5px; }
+.signature .sign-box { text-align: center; }
+.signature .sign-box img {
+  max-height: 70px;
+  max-width: 220px;
+  border-bottom: 1px solid #1a1a1a;
+  display: block;
+  margin-bottom: 4px;
+}
+.signature .sign-box .caption { font-family: "Arial", sans-serif; font-size: 8pt; color: #777; }
+
+.issued {
+  margin-top: 22px;
+  font-family: "Arial", sans-serif;
+  font-size: 7.5pt;
+  color: #999;
+  text-align: center;
+  border-top: 1px dashed #ccc;
+  padding-top: 8px;
+}

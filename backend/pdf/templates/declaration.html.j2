@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>EU Declaration of Conformity — {{ reference }}</title>
+  <style>{{ css|safe }}</style>
+</head>
+<body>
+  <div class="doc">
+
+    <div class="doc-header">
+      <div class="brand">
+        <div class="logo">{{ p.manufacturer_name[:1]|upper }}</div>
+        <div class="company">
+          <div class="name">{{ p.manufacturer_name }}</div>
+          <div class="sub">Manufacturing Declaration</div>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="ref">{{ reference }}</div>
+        <div>Date of issue: {{ issue_date }}</div>
+      </div>
+    </div>
+
+    <div class="doc-title">EU DECLARATION OF CONFORMITY</div>
+    <div class="doc-subtitle">In accordance with applicable Union harmonisation legislation</div>
+
+    {# 1. Manufacturer #}
+    <div class="clause">
+      <div class="clause-no">1. Manufacturer</div>
+      <p class="strong">{{ p.manufacturer_name }}</p>
+      <p class="muted">{{ p.manufacturer_address }}</p>
+    </div>
+
+    {# 2. Authorised representative (conditional on data) #}
+    {% if p.authorized_rep %}
+    <div class="clause">
+      <div class="clause-no">2. Authorised Representative</div>
+      <p>{{ p.authorized_rep }}</p>
+    </div>
+    {% endif %}
+
+    {# 3. Object of the declaration #}
+    <div class="clause">
+      <div class="clause-no">3. Object of the Declaration</div>
+      <p>This declaration of conformity is issued under the sole responsibility of the
+         manufacturer and relates to the following product:</p>
+      <p class="strong">{{ p.product_name }} <span class="muted">({{ product_type_label }})</span></p>
+
+      <table class="products">
+        <thead>
+          <tr>
+            {% for col in columns %}<th>{{ col.label }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in p.products %}
+          <tr>
+            {% for col in columns %}<td>{{ row.get(col.key, "") }}</td>{% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {# 4. Conformity statement + directives #}
+    <div class="clause">
+      <div class="clause-no">4. Relevant Union Harmonisation Legislation</div>
+      <p>The object of the declaration described above is in conformity with the relevant
+         Union harmonisation legislation:</p>
+      <ul class="directives-list">
+        {% for d in directives %}<li>{{ d }}</li>{% endfor %}
+      </ul>
+    </div>
+
+    {# 5. References to harmonised standards #}
+    {% if p.standards %}
+    <div class="clause">
+      <div class="clause-no">5. References to Harmonised Standards</div>
+      <p>The following harmonised standards and technical specifications were applied:</p>
+      <p class="muted">{{ p.standards }}</p>
+    </div>
+    {% endif %}
+
+    {# --- Conditional legal clauses driven by the rules engine --- #}
+    {% if flags.is_medical %}
+    <div class="conditional">
+      <div class="clause-no">Notified Body — Conformity Assessment</div>
+      <p>The notified body <span class="strong">{{ vals.notified_body }}</span> performed
+         the applicable conformity assessment procedure under Regulation (EU) 2017/745 and
+         issued the relevant certificate. This product is a medical device bearing the CE
+         marking accompanied by the notified body identification number.</p>
+    </div>
+    {% endif %}
+
+    {% if flags.is_machinery %}
+    <div class="conditional">
+      <div class="clause-no">Technical File — Machinery Directive</div>
+      <p>The person authorised to compile the relevant technical file is
+         <span class="strong">{{ vals.technical_file_person }}</span>, established at the
+         manufacturer's address stated above, in accordance with Annex VII of Directive
+         2006/42/EC.</p>
+    </div>
+    {% endif %}
+
+    {% if flags.has_wireless %}
+    <div class="conditional">
+      <div class="clause-no">Radio Equipment — Additional Declaration</div>
+      <p>The product incorporates a radio module and conforms to the essential requirements
+         of the Radio Equipment Directive 2014/53/EU. Applied standards:
+         <span class="muted">{{ vals.red_standards }}</span></p>
+    </div>
+    {% endif %}
+
+    {# Signature block #}
+    <div class="signature">
+      <div class="fields">
+        <div><span class="label">Signed for and on behalf of</span></div>
+        <div class="strong">{{ p.manufacturer_name }}</div>
+        <div><span class="label">Place of issue</span><br>{{ p.place_of_issue }}</div>
+        <div><span class="label">Date</span><br>{{ issue_date }}</div>
+        <div><span class="label">Name &amp; function</span><br>{{ p.signatory_name }} — {{ p.signatory_title }}</div>
+      </div>
+      <div class="sign-box">
+        <img src="{{ p.signature_png }}" alt="signature" />
+        <div class="caption">Authorised electronic signature</div>
+      </div>
+    </div>
+
+    <div class="issued">
+      Document {{ reference }} · generated {{ generated_at }} · This electronically generated
+      declaration is valid without a handwritten signature.
+    </div>
+
+  </div>
+</body>
+</html>
